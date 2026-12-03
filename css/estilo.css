@@ -246,3 +246,17 @@ footer a {
         padding: 12px 14px;
     }
 }
+
+/* --- 1.8b Acessibilidade --- */
+.saltar {
+    position: absolute;
+    left: -9999px;
+    top: 10px;
+    background: #ffffff;
+    color: #000000;
+    padding: 10px 15px;
+    border-radius: 6px;
+    z-index: 100;
+}
+
+.saltar:focus { left: 10px; }
