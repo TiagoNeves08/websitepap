@@ -1,0 +1,248 @@
+/* ================================
+   estilo.css - FASE 1 (index.html)
+   ================================ */
+
+/* --- 1.1 Variáveis de cor e fonte --- */
+:root {
+    --cor-principal: #2c3e50;
+    --cor-secundaria: #3498db;
+    --cor-destaque: #e74c3c;
+    --cor-fundo: #f4f6f9;
+    --cor-texto: #333333;
+    --fonte-principal: 'Segoe UI', Arial, sans-serif;
+}
+
+/* --- 1.2 Reset básico --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    height: 100%;
+}
+
+body {
+    font-family: var(--fonte-principal);
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* --- 1.3 Cabeçalho + relógio --- */
+header {
+    background: var(--cor-principal);
+    color: #ffffff;
+    padding: 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 1.8rem;
+}
+
+#relogio {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    margin-top: 5px;
+}
+
+/* --- 1.4 Menu com submenus --- */
+nav {
+    background: var(--cor-secundaria);
+}
+
+.menu {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.menu>li {
+    position: relative;
+}
+
+.menu>li>a {
+    display: block;
+    padding: 14px 20px;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.menu>li>a:hover {
+    background: var(--cor-principal);
+}
+
+.submenu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: var(--cor-principal);
+    list-style: none;
+    min-width: 220px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+}
+
+.tem-submenu:hover .submenu {
+    display: block;
+}
+
+.submenu li a {
+    display: block;
+    padding: 10px 15px;
+    color: #ffffff;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.submenu li a:hover {
+    background: var(--cor-secundaria);
+}
+
+/* --- 1.5 Zona principal e cartão --- */
+
+main {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 15px;
+    flex: 1;
+    /* Ocupa o espaço livre e empurra o rodapé para baixo */
+}
+
+.cartao {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+    margin-bottom: 20px;
+    /* Corrigido o comentário/aviso anterior */
+}
+
+.cartao h2 {
+    color: var(--cor-principal);
+    margin-bottom: 15px;
+    border-bottom: 3px solid var(--cor-secundaria);
+    padding-bottom: 8px;
+}
+
+/* --- 1.6 Foto de perfil --- */
+.foto-perfil {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    margin: 20px auto;
+    border: 4px solid var(--cor-secundaria);
+}
+
+/* --- 1.7 Botão --- */
+.botao {
+    background: var(--cor-secundaria);
+    color: #ffffff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    margin-top: 15px;
+    transition: transform 0.2s, background 0.3s;
+}
+
+.botao:hover {
+    background: var(--cor-principal);
+    transform: scale(1.05);
+}
+
+/* --- 1.8 Rodapé --- */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: var(--cor-principal);
+    color: #ffffff;
+    margin-top: 30px;
+}
+
+footer a {
+    color: var(--cor-secundaria);
+}
+
+@media (max-width: 600px) {
+
+    /* Menu em coluna */
+    .menu {
+        flex-direction: column;
+    }
+
+    .menu>li>a {
+        text-align: center;
+    }
+
+    /* Submenus sempre visíveis no telemóvel */
+    .submenu {
+        display: block;
+        position: static;
+        min-height: 0;
+        box-shadow: none;
+    }
+
+    .submenu li a {
+        text-align: center;
+    }
+
+    /* Tamanhos mais pequenos no telemóvel */
+    header h1 {
+        font-size: 1.4rem;
+    }
+
+    .cartao {
+        padding: 15px;
+    }
+
+    .foto-perfil {
+        width: 140px;
+        height: 140px;
+    }
+
+    .botao {
+        width: 100%;
+    }
+}
+
+.cartao p {
+    margin-bottom: 16px;
+    /* Dá espaço entre cada parágrafo */
+    line-height: 1.8;
+    /* Aumenta o espaço entre cada linha */
+    text-align: justify;
+    /* Opcional: deixa as margens direitas alinhadas e limpas */
+}
+
+.cartao p:last-child {
+    margin-bottom: 0;
+    /* Remove o espaço extra no último parágrafo do cartão */
+}
+
+@media (max-width: 900px) {
+    main {
+        margin: 20px auto;
+    }
+
+    .menu>li>a {
+        padding: 12px 14px;
+    }
+}
